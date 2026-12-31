@@ -1,41 +1,40 @@
 # API Health Checker
 
-A small Python utility that checks the health of public APIs by validating response status and measuring latency.
+[Quick start](../../README.md#run-a-check) · [Source](main.py) · [Example report](results.json)
 
-## Why I built this
+## Configuration
 
-This project is a lightweight backend utility for quickly checking whether important endpoints are reachable and responsive. It is useful as a starting point for uptime monitoring, alerting, and service diagnostics.
+Edit [config.json](config.json) in this directory. Run `python main.py` here so the checker can find the file.
 
-## Features
-
-- Checks multiple API endpoints
-- Measures response latency
-- Handles timeouts and request failures
-- Prints a simple pass/fail summary
-
-## Tech Stack
-
-- Python
-- requests
-
-## Project Structure
-
-```text
-api-health-checker/
-├── main.py
-├── requirements.txt
-└── README.md
+```json
+{
+  "urls": ["https://api.github.com", "https://example.com/"],
+  "timeout_seconds": 5
+}
 ```
+
+- **`urls`** lists the endpoints to check in order. Each URL gets one GET request.
+- **`timeout_seconds`** defaults to five seconds. It controls how long Requests waits to connect or receive data.
+
+## Output
+
+Each run prints a summary and replaces `results.json` with an array of results.
+
+| Field | Meaning |
+| --- | --- |
+| `url` | Original URL from the configuration |
+| `status` | HTTP response code, or `null` if the request failed before a response |
+| `latency_ms` | Elapsed time in milliseconds, or `null` on a request exception |
+| `success` | `true` when the final HTTP status is 200 through 399 |
+| `error` | Request exception message, or `null` when a response arrived |
+
+A failed check appears in the report but does not by itself change the process exit code. For automation, read the `success` field for each result.
 
 ## Progress Log
 
+These entries come from the [project automation](../../scripts/daily_improve.py). They record task names, including ideas that have yet to be implemented. The reference above describes the current program.
+
 - 2026-04-02: Add config file support
-## Configuration
-The tool now supports a `config.json` file for endpoints and timeout settings.
-
-## Output
-The script now exports health check results to `results.json`.
-
 - 2026-04-02: Add JSON output
 - 2026-04-03: Add retry logic
 - 2026-04-04: Add CLI arguments
