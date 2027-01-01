@@ -51,3 +51,5 @@ These entries come from the [project automation](../../scripts/daily_improve.py)
 - 2026-05-16: Add basic concurrency
 - 2026-06-09: Add sample config file
 - 2026-07-21: Add output formatting cleanup
+
+- 2027-01-01: Improve README examples
